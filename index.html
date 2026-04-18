@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Invoice | Professional Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Dancing+Script:wght@400;700&family=Sacramento&family=Great+Vibes&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- html2pdf.js for high-quality PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div id="authContainer" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Business Invoice</h1>
+                <p id="authSubtitle">Sign in to manage your invoices</p>
+            </div>
+            
+            <div id="loginForm">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="name@company.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary w-100" id="loginBtn">Sign In</button>
+                
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+
+                <button class="btn btn-secondary w-100" id="googleBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    Continue with Google
+                </button>
+
+                <p class="auth-footer">Don't have an account? <a href="#" id="showSignup">Sign Up</a></p>
+            </div>
+
+            <div id="signupForm" style="display: none;">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signupName" class="form-control" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signupEmail" class="form-control" placeholder="name@company.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" class="form-control" placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary w-100" id="signupBtn">Create Account</button>
+                <p class="auth-footer">Already have an account? <a href="#" id="showLogin">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container" id="mainApp" style="display: none;">
+        <!-- Sidebar Input Form -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-row">
+                    <h2>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        Business Invoice
+                    </h2>
+
+                    <div class="user-profile" id="userProfile">
+                        <div class="user-trigger" id="userTrigger">
+                            <div class="user-avatar" id="userAvatar">U</div>
+                            <div class="user-info-text">
+                                <span id="userEmailDisplay" class="user-email">user@gmail.com</span>
+                            </div>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg>
+                        </div>
+                        <div class="user-dropdown" id="userDropdown">
+                            <div class="dropdown-header">
+                                <strong id="userNameDisplay">User Name</strong>
+                                <span id="userEmailSub" style="font-size: 0.75rem; color: var(--text-muted);">user@gmail.com</span>
+                            </div>
+                            <button id="switchAccountBtn" class="dropdown-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="23" y1="8" x2="18" y2="13"></line></svg>
+                                Switch Account
+                            </button>
+                            <button id="logoutBtn" class="dropdown-item logout">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                Log Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button id="historyBtn" class="action-btn secondary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Invoice History
+                    </button>
+                    <button id="newInvoiceBtn" class="action-btn primary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        New Invoice
+                    </button>
+                    <span id="saveStatus" class="save-indicator">Saved</span>
+                </div>
+            </div>
+
+
+
+            <!-- From Section -->
+            <section class="form-section">
+                <h3>From (Your Details)</h3>
+                <div class="form-group">
+                    <label>Business Logo</label>
+                    <div class="logo-upload-container">
+                        <input type="file" id="logoInput" accept="image/*" class="form-control">
+                        <small>Recommended: Square image, max 1MB</small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Business Name</label>
+                    <input type="text" id="bizName" class="form-control" placeholder="e.g. Acme Corp" data-preview="previewBizName previewBizNameFrom">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="bizEmail" class="form-control" placeholder="hello@acme.com" data-preview="previewBizEmail">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="bizPhone" class="form-control" placeholder="+1 (555) 000-0000" data-preview="previewBizPhone">
+                </div>
+                <div class="form-group">
+                    <label>Business Address</label>
+                    <textarea id="bizAddress" class="form-control" rows="3" placeholder="Street, City, Country" data-preview="previewBizAddress"></textarea>
+                </div>
+            </section>
+
+            <!-- Bill To Section -->
+            <section class="form-section">
+                <h3>Bill To (Client)</h3>
+                <div class="form-group">
+                    <label>Client Name / Company</label>
+                    <input type="text" id="clientName" class="form-control" placeholder="e.g. John Doe" data-preview="previewClientName">
+                </div>
+                <div class="form-group">
+                    <label>Client Email</label>
+                    <input type="email" id="clientEmail" class="form-control" placeholder="client@example.com" data-preview="previewClientEmail">
+                </div>
+                <div class="form-group">
+                    <label>Client Phone</label>
+                    <input type="tel" id="clientPhone" class="form-control" placeholder="+1 (555) 123-4567" data-preview="previewClientPhone">
+                </div>
+                <div class="form-group">
+                    <label>Client Address</label>
+                    <textarea id="clientAddress" class="form-control" rows="3" placeholder="Client's Location" data-preview="previewClientAddress"></textarea>
+                </div>
+            </section>
+
+            <!-- Payment Details Section (Highlighted) -->
+            <!-- Payment Details Section (Highlighted) -->
+            <section class="form-section payment-section-sidebar" id="bankDetailsSection" style="background: #f5f3ff; padding: 1.5rem; border-radius: 12px; border: 1px solid #ddd6fe; margin-bottom: 2.5rem;">
+                <h3 style="color: #6366f1; border-bottom: 1px solid #ddd6fe;">🏦 Your Bank Details (For Receiving Payment)</h3>
+                <div class="form-group">
+                    <label>Account Holder Name</label>
+                    <input type="text" id="accHolderName" class="form-control" placeholder="Your Name as per Bank" data-preview="previewAccHolder">
+                </div>
+                <div class="form-group">
+                    <label>Bank Name</label>
+                    <input type="text" id="bankName" class="form-control" placeholder="SBI, HDFC, etc." data-preview="previewBankName">
+                </div>
+                <div class="form-group">
+                    <label>Account Number</label>
+                    <input type="text" id="accountNum" class="form-control" placeholder="1234567890" data-preview="previewAccountNum">
+                </div>
+                <div class="form-group">
+                    <label>IFSC Code</label>
+                    <input type="text" id="ifscCode" class="form-control" placeholder="SBIN0001234" data-preview="previewIfscCode">
+                </div>
+                <div class="form-group">
+                    <label>UPI ID (Optional)</label>
+                    <input type="text" id="upiId" class="form-control" placeholder="name@upi" data-preview="previewUpiId">
+                </div>
+            </section>
+
+            <!-- Paid Confirmation Section (Only visible if Paid) -->
+            <section class="form-section" id="paidDetailsSection" style="display: none; background: #ecfdf5; border-color: #10b981; padding: 1.5rem; border-radius: 12px; margin-bottom: 2.5rem; border: 1px solid;">
+                <h3 style="color: #059669; border-bottom: 2px solid #d1fae5;">✅ Payment Received Details</h3>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="paidMethod" class="form-control">
+                        <option value="Cash">Cash</option>
+                        <option value="PhonePe">PhonePe</option>
+                        <option value="Google Pay">Google Pay</option>
+                        <option value="Paytm">Paytm</option>
+                        <option value="Bank Transfer">Bank Transfer (NEFT/IMPS)</option>
+                        <option value="Check">Check</option>
+                        <option value="UPI">Other UPI</option>
+                    </select>
+                </div>
+                <!-- Online-only fields (hidden for Cash) -->
+                <div id="onlinePaymentFields">
+                    <div class="form-group">
+                        <label>UTR / Transaction ID</label>
+                        <input type="text" id="paidTxnId" class="form-control" placeholder="e.g. UTR123456789">
+                    </div>
+                    <div class="form-group">
+                        <label>Check No. / Ref ID</label>
+                        <input type="text" id="paidRefId" class="form-control" placeholder="e.g. CHQ001...">
+                    </div>
+                    <div class="form-group" id="clientUpiRow">
+                        <label>Client's UPI ID (Sender)</label>
+                        <input type="text" id="clientUpiId" class="form-control" placeholder="e.g. client@upi">
+                    </div>
+                    <!-- Bank Transfer specific fields -->
+                    <div id="bankTransferFields" style="display: none;">
+                        <div class="form-group">
+                            <label>Sender's Account No.</label>
+                            <input type="text" id="senderAccNo" class="form-control" placeholder="e.g. 1234567890">
+                        </div>
+                        <div class="form-group">
+                            <label>Sender's Bank Name</label>
+                            <input type="text" id="senderBankName" class="form-control" placeholder="e.g. SBI, HDFC">
+                        </div>
+                        <div class="form-group">
+                            <label>Sender's IFSC Code</label>
+                            <input type="text" id="senderIfsc" class="form-control" placeholder="e.g. SBIN0001234">
+                        </div>
+                    </div>
+                    <!-- Check specific fields -->
+                    <div id="checkFields" style="display: none;">
+                        <div class="form-group">
+                            <label>Check Number</label>
+                            <input type="text" id="checkNumber" class="form-control" placeholder="e.g. 000123">
+                        </div>
+                        <div class="form-group">
+                            <label>MICR Code</label>
+                            <input type="text" id="checkMicr" class="form-control" placeholder="e.g. 110002456">
+                        </div>
+                        <div class="form-group">
+                            <label>Issuing Bank & Branch</label>
+                            <input type="text" id="checkBank" class="form-control" placeholder="e.g. SBI, Main Branch">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Payer Name (if different)</label>
+                    <input type="text" id="paidPayerName" class="form-control" placeholder="Who paid the bill?">
+                </div>
+                <div class="form-group">
+                    <label>Payment Date</label>
+                    <input type="date" id="paidDate" class="form-control">
+                </div>
+            </section>
+
+                <div class="form-section">
+                    <h3>Digital Signature</h3>
+                    <div class="form-group">
+                        <label>Signatory Name</label>
+                        <input type="text" id="signatureName" class="form-control" placeholder="Type your name" data-preview="previewSignature">
+                    </div>
+                    <div class="form-group">
+                        <label>Choose Style</label>
+                        <div class="signature-styles">
+                            <button class="sig-style-btn active" data-font="'Dancing Script', cursive" style="font-family: 'Dancing Script'">Aa</button>
+                            <button class="sig-style-btn" data-font="'Sacramento', cursive" style="font-family: 'Sacramento'">Aa</button>
+                            <button class="sig-style-btn" data-font="'Great Vibes', cursive" style="font-family: 'Great Vibes'">Aa</button>
+                            <button class="sig-style-btn" data-font="'Caveat', cursive" style="font-family: 'Caveat'">Aa</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Invoice Status</h3>
+                <div class="form-group">
+                    <label>Invoice Number</label>
+                    <input type="text" id="invoiceNum" class="form-control" placeholder="INV-001" data-preview="previewInvoiceNum">
+                </div>
+                <div class="form-group">
+                    <label>Date & Time</label>
+                    <input type="datetime-local" id="invoiceDate" class="form-control" data-preview="previewInvoiceDate">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="invoiceStatus" class="form-control" data-preview="previewStatus">
+                        <option value="Draft">Draft</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Paid">Paid</option>
+                    </select>
+                </div>
+            </section>
+            
+            <!-- Items & Services -->
+            <section class="form-section">
+                <h3>Items & Services</h3>
+                <div id="itemsContainer" class="items-list">
+                    <!-- Items will be injected here -->
+                </div>
+                <button id="addItemBtn" class="add-item-btn">+ Add Item</button>
+            </section>
+
+            <!-- Tax -->
+            <section class="form-section">
+                <h3>Tax (%)</h3>
+                <div class="form-group">
+                    <input type="number" id="taxRate" class="form-control" value="0" min="0" step="0.1">
+                </div>
+            </section>
+        </aside>
+
+        <!-- Live Preview -->
+        <main class="preview-container">
+            <div class="invoice-paper" id="invoicePaper">
+                <header class="invoice-header">
+                    <div class="brand">
+                        <div id="logoPreviewContainer" class="logo-preview-container" style="display: none;">
+                            <img id="logoPreview" src="" alt="Business Logo">
+                        </div>
+                        <h1 id="previewBizName" class="preview-biz-name">Your Business</h1>
+                    </div>
+                    <div class="invoice-meta">
+                        <h2 class="invoice-title">Invoice</h2>
+                        <p># <span id="previewInvoiceNum">INV-0001</span></p>
+                        <p>Date: <span id="previewInvoiceDate">---</span></p>
+                        <div id="previewStatus" class="status-badge">Draft</div>
+                    </div>
+                </header>
+
+                <div class="info-grid">
+                    <div class="info-block">
+                        <h4>From</h4>
+                        <div id="previewBizNameFrom" style="font-weight: 700; margin-bottom: 0.25rem;">Your Business</div>
+                        <div id="previewBizEmail" class="contact-info">hello@acme.com</div>
+                        <div id="previewBizPhone" class="contact-info">+1 (555) 000-0000</div>
+                        <p id="previewBizAddress" class="info-content">Address Line 1&#10;City, Country</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Bill To</h4>
+                        <div id="previewClientName" style="font-weight: 700; margin-bottom: 0.25rem;">Client Name</div>
+                        <div id="previewClientEmail" class="contact-info">client@example.com</div>
+                        <div id="previewClientPhone" class="contact-info" style="margin-bottom: 0.5rem;">+1 (555) 123-4567</div>
+                        <div id="previewClientAddress" class="info-content">Client Address Line 1&#10;City, Country</div>
+                    </div>
+                </div>
+
+                <table class="preview-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">S.No</th>
+                            <th>Description</th>
+                            <th style="width: 70px;">Qty</th>
+                            <th style="width: 120px;">Price</th>
+                            <th style="width: 120px; text-align: right;">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="previewItemsBody">
+                        <!-- Dynamic items -->
+                    </tbody>
+                </table>
+
+                <div class="totals-area">
+                    <div class="totals-box">
+                        <div class="total-row">
+                            <span>Subtotal</span>
+                            <span id="previewSubtotal">₹0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Tax (<span id="previewTaxRate">0</span>%)</span>
+                            <span id="previewTaxAmount">₹0.00</span>
+                        </div>
+                        <div class="total-row grand-total">
+                            <span>Grand Total</span>
+                            <span id="previewGrandTotal">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+            <!-- Make Payment (Unpaid) -->
+            <div class="payment-info-preview unpaid-only" style="margin-top: 5px; padding: 8px; background: #f8faff; border-radius: 8px; border: 1px dashed #6366f1;">
+                <p style="font-weight: 700; color: #4338ca; font-size: 0.75rem; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Make Payment To:</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 0.75rem; color: #1e1b4b;">
+                    <div style="grid-column: span 2"><strong>A/C Holder:</strong> <span id="previewAccHolder">---</span></div>
+                    <div><strong>Bank:</strong> <span id="previewBankName">---</span></div>
+                    <div><strong>A/C No:</strong> <span id="previewAccountNum">---</span></div>
+                    <div><strong>IFSC:</strong> <span id="previewIfscCode">---</span></div>
+                    <div><strong>UPI ID:</strong> <span id="previewUpiId">---</span></div>
+                </div>
+            </div>
+
+            <!-- Payment Received (Paid) - Dynamic based on method -->
+            <div class="payment-info-preview paid-only" id="paidReceiptPreview" style="display: none; margin-top: 5px; padding: 8px; background: #ecfdf5; border-radius: 8px; border: 1px solid #10b981;">
+                <!-- Filled dynamically by updatePaidReceipt() in script.js -->
+            </div>
+
+            <div class="invoice-footer">
+                <div class="notes-section">
+                    <p class="label">Notes / Terms:</p>
+                    <p id="previewNotes">Payment is due within 15 days. Thank you for your business!</p>
+                    <p style="margin-top: 1rem; font-size: 0.7rem; opacity: 0.7;">
+                        Invoice Generated on: <span id="generationTimestamp">---</span>
+                    </p>
+                </div>
+                <div class="signature-display">
+                    <div id="previewSignature" class="signature-text">Your Signature</div>
+                    <div class="signature-line"></div>
+                    <p>Authorized Signature</p>
+                </div>
+            </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Actions -->
+    <div class="actions" id="appActions" style="display: none;">
+        <button class="btn btn-secondary" id="saveBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+            Save Invoice
+        </button>
+        <button class="btn btn-primary" id="printBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            Generate PDF
+        </button>
+    </div>
+
+    <!-- Firebase SDKs (Compat Version) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>📜 Your Invoice History</h2>
+                <button id="closeHistoryBtn" class="close-modal">&times;</button>
+            </div>
+            <div id="historyList" class="history-grid">
+                <!-- History items will be injected here -->
+            </div>
+        </div>
+    </div>
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+</body>
+</html>
